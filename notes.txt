@@ -1,0 +1,28 @@
+rsync -avzP ~/dev/chad_radio  zac:~
+
+- setup rsa key on mac and pi for sshing
+- made a perminent IP on the pi 
+- made a config on the mac telling it which ip and key to use
+- and now you can just use `ssh zac` to ssh in
+
+
+ok lets move forward getting feedback first at each step, then adding complexity. we need to test the rx/tx through the pi to the radio in its simplest form first. let setup a little circuit on the
+  pi (no safety transistors yet unless required)
+
+
+## CLI Test Tools
+
+Each module can be run standalone for hardware testing on the Pi:
+
+- `python -m src.audio` — live RMS level monitor + record/playback test
+  Use this to verify the USB audio adapter is working, check input levels,
+  and test that audio plays back correctly before connecting to the radio.
+
+- `python -m src.ptt` — toggle GPIO pin on/off
+  Use this to test the PTT circuit. Hook up an LED first before connecting
+  to the transceiver.
+
+- `python -m src.ai` — test OpenAI pipeline with a WAV file
+  Usage: `python -m src.ai test.wav`
+  Sends audio through Whisper → Chat → TTS and saves the response audio.
+  Good for testing the API integration without any hardware.

@@ -1,0 +1,17 @@
+[Unit]
+Description=Chad Radio - AI-powered CB radio operator
+After=network.target sound.target
+
+[Service]
+Type=simple
+User=zac
+WorkingDirectory=/home/zac/chad_radio
+ExecStart=/home/zac/chad_radio/venv/bin/python -m src.main
+EnvironmentFile=/home/zac/chad_radio/.env
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

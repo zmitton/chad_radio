@@ -1,0 +1,6 @@
+sounddevice
+numpy
+scipy
+gpiozero
+openai
+python-dotenv

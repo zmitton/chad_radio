@@ -1,0 +1,1 @@
+rsync -avzP ~/dev/chad_radio  zac@172.20.10.14:~
